@@ -7,7 +7,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@12.24.0",
+  "packageManager": "pnpm@12.27.0",
   "main": "./built/index.mjs",
   "types": "./built/index.d.ts",
   "exports": {
@@ -37,10 +37,10 @@
     "@misskey-dev/oxlint-fmt-config": "0.1.1",
     "@stylistic/eslint-plugin": "5.10.0",
     "@types/node": "26.6.11",
-    "oxlint": "1.95.0",
+    "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "tsd": "0.33.0",
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.8",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
