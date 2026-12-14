@@ -4,11 +4,34 @@ mfm.js のビルドと結果・速度を比べるための道具です。パッ�
 
 ## 準備
 
+### mfm-js 0.29.0 との比較
+
+リポジトリのルートで、npm 公開版を依存パッケージごと `compare/refs/` (git 管理外) に用意します。既定の `base.mjs` は変更しません。
+
+```sh
+pnpm build
+(cd compare && pnpm exec tsdown -c tsdown.config.ts)
+ref=v029/node_modules/mfm-js/built/index
+npm install --prefix compare/refs/v029 --ignore-scripts --no-save mfm-js@0.29.0
+sed 's/nestBudget: input.length \* 20 + 1e3/nestBudget: globalThis.__mfmNestBudget ?? (input.length * 20 + 1e3)/' \
+  "compare/refs/$ref.mjs" > "compare/refs/$ref.budget.mjs"
+
+node compare/bench.mjs "base=./refs/$ref.mjs" alt=../built/index.mjs
+node compare/footprint.mjs "base=./refs/$ref.mjs" alt=../built/index.mjs
+node compare/stress.mjs "base=./refs/$ref.mjs" alt=../built/index.mjs
+BASE="$ref" node compare/fuzz.mjs api 200000 1 40
+BASE="$ref" node compare/fuzz.mjs budget 200000 1 40
+```
+
+最後のコマンドは、ネストの試行回数の数え方が異なるため、不一致を報告して終了コード 1 を返します。
+
+### 任意の git ref との比較
+
 比較対象の mfm.js を git の ref からビルドして `compare/refs/` に置きます (`refs/` は git 管理外)。
 
 ```sh
 # compare/build-ref.sh <mfm.js の clone> <git ref> <名前>
-compare/build-ref.sh ~/develop/mfm.js be3c1db base   # 本家 develop
+compare/build-ref.sh ~/develop/mfm.js HEAD base
 
 pnpm build                                        # mfm.alt.js 本体 (built/index.mjs)
 (cd compare && pnpm exec tsdown -c tsdown.config.ts)   # 内部オプション付きのパーサ (refs/alt-internal.mjs)
@@ -35,5 +58,5 @@ pnpm build                                        # mfm.alt.js 本体 (built/ind
 
 mfm.js は細工された入力で時間が爆発しないよう、ネストの試行回数に上限 (入力長 × 20 + 1000) を持っています。
 通常の入力では使い切りませんが、使い切ると以降はネストせず文字として読むので、結果が変わります。
-mfm.alt.js はこの回数を mfm.js と同じ箇所で数えるので、上限に達する入力でも結果が一致します。
+mfm-js 0.29.0 と mfm.alt.js では、ネスト内の平文をまとめて読むときに消費する回数が異なります。
 `fuzz.mjs budget` は上限を入力ごとに小さな値へ差し替えて、この一致を確かめます。
