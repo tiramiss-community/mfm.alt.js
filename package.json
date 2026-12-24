@@ -7,7 +7,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.0",
   "main": "./built/index.mjs",
   "types": "./built/index.d.ts",
   "exports": {
