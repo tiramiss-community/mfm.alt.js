@@ -37,7 +37,7 @@
     "@misskey-dev/oxlint-fmt-config": "0.1.1",
     "@stylistic/eslint-plugin": "5.10.0",
     "@types/node": "26.6.12",
-    "oxlint": "1.98.0",
+    "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "tsd": "0.33.0",
     "tsdown": "0.23.11",
