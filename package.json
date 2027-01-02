@@ -7,7 +7,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "main": "./built/index.mjs",
   "types": "./built/index.d.ts",
   "exports": {
@@ -40,7 +40,7 @@
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "tsd": "0.33.0",
-    "tsdown": "0.23.12",
+    "tsdown": "0.23.13",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
